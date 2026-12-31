@@ -76,7 +76,7 @@ const KIND={
  angle:{n:'Canapé d’angle',w:2.5,d:1.6,h:.82,c:COL[2],s:COL,m:-1},
  table:{n:'Table et 4 chaises',w:1.2,d:.75,h:.75,c:VERRE,s:[VERRE,...WOOD]},
  basse:{n:'Table basse',w:.9,d:.5,h:.4,c:WOOD[2],s:WOOD},
- relev:{n:'Table basse relevable',w:1.1,d:.7,h:.42,c:VERRE,s:[VERRE,...WOOD],o:0},
+ relev:{n:'Table basse relevable',w:1.2,d:.75,h:.42,c:VERRE,s:[VERRE,...WOOD],o:0},
  tele:{n:'Meuble télé',w:1.2,d:.4,h:.5,c:JAUNI,s:WOOD,tv:65},
  buffet:{n:'Buffet',w:1.5,d:.4,h:.85,c:JAUNI,s:WOOD},
  etagere:{n:'Bibliothèque',w:1.1,d:.35,h:2,c:WOOD[2],s:WOOD},
@@ -94,16 +94,16 @@ const FROID=()=>[mk('frigo',3.66,.335,0),mk('congel',4.275,.335,0),mk('linge',1.
 const PLANS=[
  {n:'Ton idée',a:2.5,t:'La télé est devant la petite baie, décalée vers le grand mur pour être face au canapé. Le canapé est perpendiculaire au grand mur. Le buffet est à gauche de la grande baie, à 60 cm du radiateur, avec la table juste devant. Chaque baie garde une moitié libre pour sortir.',f:()=>[...FROID(),mk('tele',3.51,5.34,2),mk('relax',3.51,2.65,0),mk('buffet',.2,4.05,1),mk('table',1.45,3.9,1)]},
  {n:'Buffet derrière le canapé',a:2.5,t:'La télé et le canapé restent orientés pareil, mais le buffet passe dans le dos du canapé, côté cuisine, avec 15 cm pour incliner le dossier. La grande baie est complètement dégagée.',f:()=>[...FROID(),mk('tele',3.51,5.34,2),mk('relax',3.51,3,0),mk('buffet',3.51,2.15,2),mk('table',1.1,3.9,1)]},
- {n:'Une seule table',a:-2.3,t:'La table basse se lève pour manger devant la télé. La table noire attend sur la terrasse, contre le mur, et rentre devant le buffet quand il y a du monde. Les chaises ne sont pas dans la pièce.',f:()=>[...FROID(),mk('tele',3.51,5.34,2),mk('relax',3.51,2.65,0),mk('relev',3.51,3.8,0,{lie:1}),mk('buffet',.2,4.05,1),mk('table',-.76,5.2,1,{ext:1})]},
+ {n:'Une seule table',a:-2.3,t:'La table basse est levée, pour manger devant la télé, et se baisse avec le bouton. La table noire attend sur la terrasse, contre le mur, et rentre devant le buffet quand il y a du monde. Les chaises ne sont pas dans la pièce.',f:()=>[...FROID(),mk('tele',3.51,5.34,2),mk('relax',3.51,2.65,0),mk('relev',3.51,3.65,0,{lie:1,o:1}),mk('buffet',.2,4.05,1),mk('table',-.76,5.2,1,{ext:1})]},
  {n:'Pièce vide',t:'La pièce telle qu’elle est, sans tes meubles.',f:()=>[]}];
 
 const KEY='sejour3d-v1';let items,plan=0,sel=-1,hist=[],avant=null;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.items)&&s.items.every(i=>KIND[i.k]&&isFinite(i.x)&&isFinite(i.z))){if(s.v>=2){items=s.items;plan=s.plan;avant=s.avant;if(s.v===2){if(plan<0){const a=items.findIndex(e=>e.k==='linge'&&e.x===3.545),b=items.findIndex(e=>e.k==='frigo'&&e.x===4.06);if(a>=0&&b>=0)items=items.filter((e,k)=>k!==a&&k!==b).concat(FROID())}}
  // v4 : vraies couleurs, frigo moyen, pas de tapis
  if(s.v<6&&plan>=2)plan++;
- if(s.v<9&&plan>=0&&plan!==4)items=null;else if(plan<0){items.forEach(e=>{if(e.k==='table'&&e.x===1.25&&e.z===2.37)Object.assign(e,{x:1.45,z:3.9,r:1})});if(s.v<7)items.forEach(e=>{if(['relax','tele','buffet'].includes(e.k))e.c=KIND[e.k].c;});if(s.v<9)items.forEach(e=>{if(e.k==='relax'&&e.w===2.05){e.w=2.2;const m=e.r%2?'z':'x',M=e.r%2?L:W;e[m]=Math.min(M-1.1,Math.max(1.1,e[m]))}});if(s.v<8)items.forEach(e=>{if(e.k==='tele'&&(e.w===1.8||e.w===1.4))Object.assign(e,{w:1.2,d:.4});if(e.k==='buffet'&&e.w===1.6){Object.assign(e,{w:1.5,d:.4});if(e.x===.225)e.x=.2}});if(s.v<4)items=items.filter(e=>e.k!=='tapis').map(e=>['relax','tele','buffet'].includes(e.k)?{...e,c:KIND[e.k].c}:e.k==='table'?{...e,c:VERRE,d:e.d===.8?.75:e.d}:e.k==='frigo'?{...e,c:KIND.frigo.c,h:e.h===1.85?1.6:e.h}:e)}}else if(s.plan===-1)avant=s.items}}catch(e){}
+ if(s.v<10&&plan>=0&&plan!==4)items=null;else if(plan<0){items.forEach(e=>{if(e.k==='table'&&e.x===1.25&&e.z===2.37)Object.assign(e,{x:1.45,z:3.9,r:1})});if(s.v<7)items.forEach(e=>{if(['relax','tele','buffet'].includes(e.k))e.c=KIND[e.k].c;});if(s.v<10)items.forEach(e=>{if(e.k==='relev'&&e.w===1.1)Object.assign(e,{w:1.2,d:.75})});if(s.v<9)items.forEach(e=>{if(e.k==='relax'&&e.w===2.05){e.w=2.2;const m=e.r%2?'z':'x',M=e.r%2?L:W;e[m]=Math.min(M-1.1,Math.max(1.1,e[m]))}});if(s.v<8)items.forEach(e=>{if(e.k==='tele'&&(e.w===1.8||e.w===1.4))Object.assign(e,{w:1.2,d:.4});if(e.k==='buffet'&&e.w===1.6){Object.assign(e,{w:1.5,d:.4});if(e.x===.225)e.x=.2}});if(s.v<4)items=items.filter(e=>e.k!=='tapis').map(e=>['relax','tele','buffet'].includes(e.k)?{...e,c:KIND[e.k].c}:e.k==='table'?{...e,c:VERRE,d:e.d===.8?.75:e.d}:e.k==='frigo'?{...e,c:KIND.frigo.c,h:e.h===1.85?1.6:e.h}:e)}}else if(s.plan===-1)avant=s.items}}catch(e){}
 items=items||PLANS[0].f();if(avant)PLANS.push({n:'Ta version d’avant',t:'Les meubles comme tu les avais placés avant la mise à jour.',f:()=>JSON.parse(JSON.stringify(avant))});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:9,items,plan,avant}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:10,items,plan,avant}))}catch(e){}};
 const push=()=>{hist.push(JSON.stringify({items,plan}));if(hist.length>40)hist.shift()};
 
 let R;try{R=new T.WebGLRenderer({canvas:$('cv'),antialias:true,alpha:true})}catch(e){}
